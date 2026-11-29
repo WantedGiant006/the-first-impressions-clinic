@@ -190,59 +190,66 @@ export const Gallery: React.FC = () => {
               className="relative w-full max-w-5xl bg-[#102D52] rounded-3xl overflow-hidden shadow-2xl border border-[#C5A15B]/40 z-10 flex flex-col max-h-[92vh]"
             >
               {/* Top Controls */}
-              <div className="p-4 sm:p-5 flex items-center justify-between text-white border-b border-white/10 shrink-0">
-                <div className="pr-4">
-                  <div className="flex items-center gap-2 mb-1 flex-wrap">
-                    <span className="text-[10px] uppercase tracking-widest text-[#C5A15B] font-semibold">
+              <div className="p-3.5 sm:p-5 flex items-center justify-between text-white border-b border-white/10 shrink-0">
+                <div className="pr-3">
+                  <div className="flex items-center gap-1.5 sm:gap-2 mb-1 flex-wrap">
+                    <span className="text-[9px] sm:text-[10px] uppercase tracking-widest text-[#C5A15B] font-semibold">
                       {selectedItem.categoryLabel}
                     </span>
                     {selectedItem.isCarousel && selectedItem.slides && (
-                      <span className="text-[10px] uppercase tracking-wider font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                      <span className="text-[9px] sm:text-[10px] uppercase tracking-wider font-semibold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                         {currentSlide ? currentSlide.title : `Slide ${activeSlideIndex + 1}`}
                       </span>
                     )}
                     {selectedItem.isBeforeAfter && (
-                      <span className="text-[10px] uppercase tracking-wider font-semibold px-2.5 py-0.5 rounded-full bg-[#C5A15B]/20 text-[#DFC285] border border-[#C5A15B]/30">
-                        Side-by-Side Comparison
+                      <span className="text-[9px] sm:text-[10px] uppercase tracking-wider font-semibold px-2 py-0.5 rounded-full bg-[#C5A15B]/20 text-[#DFC285] border border-[#C5A15B]/30">
+                        Side-by-Side
                       </span>
                     )}
                   </div>
-                  <h4 className="font-serif text-lg sm:text-2xl text-white">
+                  <h4 className="font-serif text-base sm:text-2xl text-white leading-snug">
                     {selectedItem.title}
                   </h4>
                 </div>
                 <button
                   onClick={() => setSelectedItem(null)}
-                  className="p-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors shrink-0"
+                  className="p-2 sm:p-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors shrink-0"
                   aria-label="Close case study"
                 >
-                  <X className="w-5 h-5" />
+                  <X className="w-4 h-4 sm:w-5 sm:h-5" />
                 </button>
               </div>
 
-              {/* Viewport Area - Ambient navy background, no scrollbars */}
-              <div className="relative flex-1 min-h-[300px] sm:min-h-[420px] bg-gradient-to-b from-[#0c203a] via-[#09182d] to-[#071324] flex items-center justify-center overflow-hidden p-2 sm:p-4 no-scrollbar">
+              {/* Viewport Area - Ambient navy background, responsive touch scrolling */}
+              <div className="relative flex-1 min-h-[260px] sm:min-h-[420px] bg-gradient-to-b from-[#0c203a] via-[#09182d] to-[#071324] flex items-center justify-center overflow-y-auto p-2 sm:p-4 no-scrollbar">
                 
                 {/* Multi-Slide Carousel Content */}
                 {selectedItem.isCarousel && currentSlide ? (
                   <div className="w-full h-full flex flex-col items-center justify-center relative">
                     
-                    {/* Render sub-images with ambient background matching and uniform height labels */}
-                    <div className={`w-full grid gap-2 sm:gap-4 ${
+                    {/* Render sub-images with responsive mobile sizing and uniform height labels */}
+                    <div className={`w-full grid ${
                       currentSlide.images.length === 1
                         ? 'grid-cols-1 max-w-2xl'
                         : currentSlide.images.length === 2
-                        ? 'grid-cols-1 sm:grid-cols-2 max-w-4xl'
+                        ? 'grid-cols-2 max-w-4xl gap-2 sm:gap-4'
                         : currentSlide.images.length === 3
-                        ? 'grid-cols-1 sm:grid-cols-3 max-w-5xl'
-                        : 'grid-cols-2 max-w-3xl'
+                        ? 'grid-cols-3 max-w-5xl gap-1.5 sm:gap-3'
+                        : 'grid-cols-2 max-w-3xl gap-1.5 sm:gap-3'
                     }`}>
                       {currentSlide.images.map((subImg, sIdx) => (
                         <div
                           key={sIdx}
-                          className="relative rounded-2xl overflow-hidden bg-[#0c203b] border border-[#C5A15B]/30 shadow-lg group/img flex flex-col"
+                          className="relative rounded-xl sm:rounded-2xl overflow-hidden bg-[#0c203b] border border-[#C5A15B]/30 shadow-lg group/img flex flex-col"
                         >
-                          <div className="relative w-full h-[210px] sm:h-[280px] lg:h-[320px] overflow-hidden flex items-center justify-center bg-[#071526]">
+                          {/* Scaled height: compact on mobile so 2 or 3 images fit comfortably on phone screens */}
+                          <div className={`relative w-full overflow-hidden flex items-center justify-center bg-[#071526] ${
+                            currentSlide.images.length === 1
+                              ? 'h-[220px] sm:h-[340px] lg:h-[400px]'
+                              : currentSlide.images.length === 2
+                              ? 'h-[135px] sm:h-[260px] lg:h-[320px]'
+                              : 'h-[105px] sm:h-[220px] lg:h-[280px]'
+                          }`}>
                             {/* Ambient blurred backdrop matching the image's colors */}
                             <img
                               src={subImg.url}
@@ -259,9 +266,17 @@ export const Gallery: React.FC = () => {
                             />
                           </div>
 
-                          {/* Uniform height, vertically-centered label strip across all cards */}
-                          <div className="min-h-[52px] sm:min-h-[56px] flex items-center justify-center text-center px-3 py-2 bg-[#0c2340] border-t border-[#C5A15B]/30">
-                            <span className="text-[11px] sm:text-xs font-semibold text-[#DFC285] tracking-wide block leading-snug">
+                          {/* Responsive uniform-height label strip */}
+                          <div className={`flex items-center justify-center text-center bg-[#0c2340] border-t border-[#C5A15B]/30 ${
+                            currentSlide.images.length === 3
+                              ? 'min-h-[36px] sm:min-h-[50px] px-1 sm:px-2 py-1'
+                              : 'min-h-[38px] sm:min-h-[52px] px-1.5 sm:px-3 py-1 sm:py-2'
+                          }`}>
+                            <span className={`font-semibold text-[#DFC285] tracking-wide block leading-snug ${
+                              currentSlide.images.length === 3
+                                ? 'text-[9px] sm:text-xs'
+                                : 'text-[10px] sm:text-xs'
+                            }`}>
                               {subImg.label}
                             </span>
                           </div>
@@ -269,39 +284,39 @@ export const Gallery: React.FC = () => {
                       ))}
                     </div>
 
-                    {/* In-Case Navigation Arrows - strictly bounded, no wrap-around, hide at ends */}
+                    {/* In-Case Navigation Arrows - sleek and compact on mobile so they never block teeth/images */}
                     {selectedItem.slides && selectedItem.slides.length > 1 && (
                       <>
                         {activeSlideIndex > 0 && (
                           <button
                             onClick={handleCaseSlidePrev}
-                            className="absolute left-2 sm:left-4 p-3 rounded-full bg-[#102D52]/85 hover:bg-[#C5A15B] text-white hover:text-[#102D52] backdrop-blur-md border border-[#C5A15B]/40 transition-all shadow-xl z-20 group"
+                            className="absolute -left-1 sm:left-3 p-1.5 sm:p-3 rounded-full bg-[#082B60]/90 hover:bg-[#C5A15B] text-white hover:text-[#102D52] backdrop-blur-md border border-[#C5A15B]/40 transition-all shadow-xl z-20 group"
                             aria-label="Previous slide"
                           >
-                            <ChevronLeft className="w-5 h-5 group-hover:-translate-x-0.5 transition-transform" />
+                            <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5 group-hover:-translate-x-0.5 transition-transform" />
                           </button>
                         )}
                         {activeSlideIndex < selectedItem.slides.length - 1 && (
                           <button
                             onClick={handleCaseSlideNext}
-                            className="absolute right-2 sm:right-4 p-3 rounded-full bg-[#102D52]/85 hover:bg-[#C5A15B] text-white hover:text-[#102D52] backdrop-blur-md border border-[#C5A15B]/40 transition-all shadow-xl z-20 group"
+                            className="absolute -right-1 sm:right-3 p-1.5 sm:p-3 rounded-full bg-[#082B60]/90 hover:bg-[#C5A15B] text-white hover:text-[#102D52] backdrop-blur-md border border-[#C5A15B]/40 transition-all shadow-xl z-20 group"
                             aria-label="Next slide"
                           >
-                            <ChevronRight className="w-5 h-5 group-hover:translate-x-0.5 transition-transform" />
+                            <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5 group-hover:translate-x-0.5 transition-transform" />
                           </button>
                         )}
                       </>
                     )}
                   </div>
                 ) : selectedItem.isBeforeAfter && currentSlide ? (
-                  /* Side-by-Side Before and After Content */
-                  <div className="w-full max-w-5xl grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                  /* Side-by-Side Before and After Content - Responsive grid-cols-2 */
+                  <div className="w-full max-w-5xl grid grid-cols-2 gap-2 sm:gap-4">
                     {currentSlide.images.map((subImg, sIdx) => (
                       <div
                         key={sIdx}
-                        className="relative rounded-2xl overflow-hidden bg-[#0c203b] border border-[#C5A15B]/30 shadow-lg flex flex-col"
+                        className="relative rounded-xl sm:rounded-2xl overflow-hidden bg-[#0c203b] border border-[#C5A15B]/30 shadow-lg flex flex-col"
                       >
-                        <div className="relative w-full h-[230px] sm:h-[310px] lg:h-[350px] overflow-hidden flex items-center justify-center bg-[#071526]">
+                        <div className="relative w-full h-[135px] sm:h-[280px] lg:h-[340px] overflow-hidden flex items-center justify-center bg-[#071526]">
                           <img
                             src={subImg.url}
                             alt=""
@@ -316,8 +331,8 @@ export const Gallery: React.FC = () => {
                             loading="lazy"
                           />
                         </div>
-                        <div className="min-h-[52px] sm:min-h-[56px] flex items-center justify-center text-center px-3 py-2 bg-[#0c2340] border-t border-[#C5A15B]/30">
-                          <span className={`text-xs font-semibold tracking-wide block leading-snug ${
+                        <div className="min-h-[38px] sm:min-h-[52px] flex items-center justify-center text-center px-2 py-1.5 sm:px-3 sm:py-2 bg-[#0c2340] border-t border-[#C5A15B]/30">
+                          <span className={`text-[10px] sm:text-xs font-semibold tracking-wide block leading-snug ${
                             sIdx === 0 ? 'text-amber-300' : 'text-emerald-300'
                           }`}>
                             {subImg.label}
@@ -357,15 +372,15 @@ export const Gallery: React.FC = () => {
               </div>
 
               {/* Bottom Drawer & Slide Track */}
-              <div className="p-4 sm:p-5 bg-[#082B60] border-t border-white/10 shrink-0">
+              <div className="p-3 sm:p-5 bg-[#082B60] border-t border-white/10 shrink-0">
                 {/* Slide Pills if Case Study Carousel - Clean 'Pre', 'Surgery', 'Post' buttons, NO horizontal scrollbar */}
                 {selectedItem.isCarousel && selectedItem.slides && selectedItem.slides.length > 1 && (
-                  <div className="flex items-center justify-center gap-2 mb-3 flex-wrap no-scrollbar">
+                  <div className="flex items-center justify-center gap-1.5 sm:gap-2 mb-2 sm:mb-3 flex-wrap no-scrollbar">
                     {selectedItem.slides.map((s, idx) => (
                       <button
                         key={s.id}
                         onClick={() => setActiveSlideIndex(idx)}
-                        className={`px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider transition-all whitespace-nowrap ${
+                        className={`px-3 py-1 sm:px-4 sm:py-1.5 rounded-full text-[10px] sm:text-xs font-semibold tracking-wider transition-all whitespace-nowrap ${
                           activeSlideIndex === idx
                             ? 'bg-[#C5A15B] text-[#102D52] shadow-md scale-105'
                             : 'bg-white/10 text-white/80 hover:bg-white/20 border border-white/10'
@@ -378,11 +393,11 @@ export const Gallery: React.FC = () => {
                 )}
 
                 {/* Caption / Description */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#F8F6F0]/80 font-light">
-                  <span>
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2 text-[11px] sm:text-xs text-[#F8F6F0]/80 font-light">
+                  <span className="line-clamp-2 sm:line-clamp-none">
                     {currentSlide?.description || selectedItem.description}
                   </span>
-                  <span className="text-xs text-[#C5A15B] font-mono shrink-0">
+                  <span className="text-[10px] sm:text-xs text-[#C5A15B] font-mono shrink-0">
                     The First Impressions &bull; Dr. Anjali Raheja
                   </span>
                 </div>
