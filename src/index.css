@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+@theme {
+  --color-midnight: #102D52;
+  --color-royal: #082B60;
+  --color-gold: #C5A15B;
+  --color-gold-light: #DFC285;
+  --color-gold-dark: #A6843A;
+  --color-ivory: #F8F6F0;
+  --color-ivory-light: #FDFCF9;
+  --color-soft-grey: #777777;
+
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: var(--color-midnight);
+    background-color: var(--color-ivory);
+  }
+
+  h1, h2, h3, h4, .font-serif-luxury {
+    font-family: var(--font-serif);
+  }
+}
+
+/* Custom luxury scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F8F6F0;
+}
+::-webkit-scrollbar-thumb {
+  background: #C5A15B40;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #C5A15B80;
+}
+
+/* Gold Gradient Utilities */
+.gold-gradient-text {
+  background: linear-gradient(135deg, #C5A15B 0%, #E6CB94 50%, #9F7E3B 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-gradient-bg {
+  background: linear-gradient(135deg, #C5A15B 0%, #D4B678 50%, #B89249 100%);
+}
+
+.gold-gradient-border {
+  border-image: linear-gradient(to right, #C5A15B, #E6CB94, #C5A15B) 1;
+}
+
+.navy-gradient-bg {
+  background: linear-gradient(145deg, #102D52 0%, #082B60 100%);
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(197, 161, 91, 0.2);
+}
+
+.glass-panel-navy {
+  background: rgba(16, 45, 82, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(197, 161, 91, 0.25);
+}
+
+/* Fine hairline gold line */
+.gold-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, #C5A15B 50%, transparent 100%);
+}
+
+/* Hide scrollbar utility for clean carousel tracks */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
